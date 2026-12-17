@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e8f1f8">
+<title>Ritesh ♡</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiNlOGYxZjgiLz48cGF0aCBkPSJNMzIgNTFTOCAzNiA4IDIxQzggMTAgMjIgNSAzMiAxOCA0MiA1IDU2IDEwIDU2IDIxIDU2IDM2IDMyIDUxIDMyIDUxWiIgZmlsbD0iI2Q2OWVhYSIvPjwvc3ZnPg==">
+<style>
+  :root {
+    --blue: #dceaf4;
+    --blue-deep: #9dbbd0;
+    --ink: #465766;
+    --muted: #8293a0;
+    --paper: #fffdf8;
+    --cream: #f8f4ec;
+    --rose: #d99ca7;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(circle at 15% 12%, rgba(255,255,255,.9), transparent 28%),
+      radial-gradient(circle at 85% 82%, rgba(255,255,255,.75), transparent 30%),
+      linear-gradient(135deg, #eaf2f8, #f7f3eb 55%, #e6eff6);
+    overflow-x: hidden;
+  }
+
+  .reading-progress {
+    position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+    z-index: 20; background: rgba(157, 187, 208, .16);
+    pointer-events: none;
+  }
+  .reading-progress-fill {
+    display: block; width: 0%; height: 100%;
+    background: linear-gradient(90deg, #a9c6d9, #d69eaa);
+    transition: width .08s linear;
+  }
+
+  /* Soft gingham only around the edges, leaving the centre calm and clear. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(90deg, rgba(159, 190, 211, .16) 50%, transparent 50%),
+      linear-gradient(rgba(159, 190, 211, .16) 50%, transparent 50%);
+    background-size: 38px 38px;
+    -webkit-mask-image: radial-gradient(ellipse 62% 66% at center, transparent 48%, #000 100%);
+    mask-image: radial-gradient(ellipse 62% 66% at center, transparent 48%, #000 100%);
+    opacity: .72;
+  }
+
+  .ambient {
+    position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0;
+  }
+  .float {
+    position: absolute; bottom: -35px; color: rgba(174, 197, 215, .62);
+    font-family: Arial, sans-serif; animation: drift linear infinite;
+    user-select: none;
+  }
+  .float:nth-child(1) { left: 8%; font-size: 17px; animation-duration: 17s; }
+  .float:nth-child(2) { left: 27%; font-size: 12px; animation-duration: 21s; animation-delay: -8s; }
+  .float:nth-child(3) { left: 49%; font-size: 19px; animation-duration: 19s; animation-delay: -4s; }
+  .float:nth-child(4) { left: 73%; font-size: 13px; animation-duration: 23s; animation-delay: -12s; }
+  .float:nth-child(5) { left: 91%; font-size: 16px; animation-duration: 18s; animation-delay: -6s; }
+  @keyframes drift {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: .8; }
+    85% { opacity: .55; }
+    to { transform: translateY(-115vh) rotate(28deg); opacity: 0; }
+  }
+  .screen {
+    position: relative; z-index: 1; min-height: 100svh; width: 100%;
+    display: flex; align-items: center; justify-content: center;
+    padding: 34px 18px;
+  }
+  .opening {
+    width: min(100%, 520px); text-align: center; padding: 28px 18px 36px;
+    animation: arrive .9s ease both;
+  }
+  @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .eyebrow {
+    margin: 0 0 12px; color: #8ca6b9; font: 11px/1.4 Arial, sans-serif;
+    letter-spacing: .24em; text-transform: uppercase;
+  }
+  h1 {
+    margin: 0; color: #526b7c; font-size: clamp(36px, 8vw, 54px);
+    font-weight: 400; letter-spacing: -.035em;
+  }
+  .intro {
+    margin: 14px 0 30px; color: #8495a1; font: 14px/1.8 Arial, sans-serif;
+    letter-spacing: .025em;
+  }
+  .envelope-wrap { width: 190px; height: 138px; margin: 0 auto 30px; position: relative; }
+  .envelope {
+    position: absolute; inset: 22px 0 0; border-radius: 5px;
+    background: linear-gradient(145deg, #c7dce9, #aec9da);
+    box-shadow: 0 15px 32px rgba(93, 124, 146, .16);
+  }
+  .envelope::before, .envelope::after {
+    content: ""; position: absolute; bottom: 0; width: 0; height: 0;
+    border-style: solid;
+  }
+  .envelope::before {
+    left: 0; border-width: 0 95px 68px 95px;
+    border-color: transparent transparent #d9e7ef transparent;
+  }
+  .envelope::after {
+    right: 0; border-width: 68px 95px 0 95px;
+    border-color: #c1d7e5 transparent transparent transparent;
+  }
+  .flap {
+    position: absolute; top: 22px; left: 0; width: 0; height: 0; z-index: 3;
+    border-left: 95px solid transparent; border-right: 95px solid transparent;
+    border-top: 70px solid #e4eef4; transform-origin: top center;
+    filter: drop-shadow(0 2px 2px rgba(90,120,140,.08));
+    transition: transform .8s ease, opacity .5s ease;
+  }
+  .seal {
+    position: absolute; z-index: 4; left: 50%; top: 67px; transform: translateX(-50%);
+    width: 28px; height: 28px; border-radius: 50%; background: #d69eaa;
+    color: white; display: grid; place-items: center; font: 16px Arial, sans-serif;
+    box-shadow: 0 3px 9px rgba(128, 83, 93, .18);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .letter-peek {
+    position: absolute; z-index: 1; width: 145px; height: 88px; left: 22px; top: 1px;
+    background: #fffdf8; border-radius: 3px; box-shadow: 0 2px 8px rgba(70,90,100,.08);
+    transition: transform .8s ease;
+  }
+  .letter-peek::before {
+    content: "♡"; display: block; text-align: center; margin-top: 26px;
+    color: #d69eaa; font-size: 20px;
+  }
+  .open .flap { transform: rotateX(180deg); opacity: .35; }
+  .open .seal { opacity: 0; transform: translateX(-50%) scale(.5); }
+  .open .letter-peek { transform: translateY(-48px); }
+  .open-button {
+    border: 1px solid rgba(137, 168, 189, .65); border-radius: 999px;
+    padding: 13px 25px; background: rgba(255,255,255,.62); color: #587184;
+    font: 13px Arial, sans-serif; letter-spacing: .06em; cursor: pointer;
+    box-shadow: 0 5px 18px rgba(91, 125, 148, .08);
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+  .open-button:hover { transform: translateY(-2px); background: white; box-shadow: 0 8px 22px rgba(91,125,148,.13); }
+  .open-button:focus-visible { outline: 3px solid #9dbbd0; outline-offset: 4px; }
+  #letterScreen { display: none; align-items: flex-start; padding: 42px 16px 54px; }
+  #letterScreen.visible { display: flex; animation: arrive .8s ease both; }
+  .letter-shell { width: 100%; max-width: 760px; margin: 0 auto; }
+  .top-note { text-align: center; color: #91a8b8; font: 11px Arial, sans-serif; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 17px; }
+  .paper {
+    width: 100%; max-width: 760px; margin: 0 auto; padding: clamp(25px, 6vw, 58px);
+    background: var(--paper); border: 1px solid rgba(211, 203, 188, .65);
+    border-radius: 5px; box-shadow: 0 18px 55px rgba(77, 99, 114, .12);
+    position: relative;
+  }
+  .paper::before {
+    content: ""; position: absolute; inset: 10px; border: 1px solid rgba(221, 215, 204, .5);
+    pointer-events: none; border-radius: 2px;
+  }
+  .paper-content { position: relative; z-index: 1; width: 100%; overflow-wrap: anywhere; }
+  .letter-heading { text-align: center; margin: 0 0 28px; color: #627d90; font: 400 clamp(25px, 5vw, 34px)/1.25 Georgia, "Times New Roman", serif; }
+  .letter-text {
+    /* Normal whitespace prevents the blank lines in the HTML source
+       from becoming oversized gaps between the paragraphs. */
+    white-space: normal; color: #59636a; font: clamp(15px, 2.1vw, 17px)/1.72 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    letter-spacing: .005em; overflow-wrap: anywhere;
+  }
+  .letter-text p { margin: 0 0 12px; }
+  .letter-text p:last-child { margin-bottom: 0; }
+  .closing {
+    margin-top: 28px; text-align: center; color: #8ca6b8;
+    font: 14px/1.85 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; letter-spacing: .01em;
+  }
+  .end-heart {
+    display: inline-block; color: var(--rose); font-size: 23px; margin: 8px 0 2px;
+    animation: heartbeat 1.8s ease-in-out infinite;
+  }
+  @keyframes heartbeat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.16); } 24% { transform: scale(1); } 36% { transform: scale(1.1); } }
+  .footer { text-align: center; margin: 21px 0 0; color: #9aaab4; font: 11px Arial, sans-serif; letter-spacing: .09em; }
+  @media (max-width: 520px) {
+    .screen { padding-left: 14px; padding-right: 14px; }
+    #letterScreen { padding: 26px 12px 38px; }
+    .paper { padding: 31px 23px; }
+    .paper::before { inset: 7px; }
+    .letter-heading { margin-bottom: 23px; }
+    .letter-text { line-height: 1.7; }
+  }
+
+  .back-to-top {
+    position: fixed; right: 19px; bottom: 22px; z-index: 15;
+    width: 42px; height: 42px; border: 1px solid rgba(137, 168, 189, .55);
+    border-radius: 50%; background: rgba(255, 253, 248, .94);
+    color: #6f8da2; font: 21px/1 Arial, sans-serif;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 5px 16px rgba(77, 99, 114, .12);
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s ease;
+  }
+  .back-to-top.visible {
+    opacity: 1; visibility: visible; transform: translateY(0);
+  }
+  .back-to-top:focus-visible {
+    outline: 3px solid #9dbbd0; outline-offset: 3px;
+  }
+  @media (max-width: 520px) {
+    .back-to-top { right: 14px; bottom: 18px; width: 40px; height: 40px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true"><span class="reading-progress-fill" id="readingProgressFill"></span></div>
+<div class="ambient" aria-hidden="true">
+  <span class="float">♡</span><span class="float">✧</span><span class="float">♡</span><span class="float">✦</span><span class="float">♡</span>
+</div>
+
+<main>
+  <section class="screen" id="openingScreen">
+    <div class="opening">
+      <p class="eyebrow">a little note, just for you</p>
+      <h1>Ritesh <span style="color:#d69eaa">♡</span></h1>
+      <p class="intro">Something small, made with a little extra care.</p>
+      <div class="envelope-wrap" id="envelope">
+        <div class="letter-peek"></div>
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal">♡</div>
+      </div>
+      <button class="open-button" id="openButton" type="button">Open your letter&nbsp; →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="letterScreen" aria-label="Letter for Ritesh">
+    <div class="letter-shell">
+      <p class="top-note">a little something from me to you</p>
+      <article class="paper">
+        <div class="paper-content">
+          <h2 class="letter-heading">A letter for you ♡</h2>
+          <div class="letter-text">
+<p>Hellooo 💗,</p>
+
+<p>Uk mi kharach khup happy ahe he aikun ki tu khup chhan abhyas kartoy. Asach mast abhyas kar ani chhan marks gheee!</p>
+
+<p>Uk , mi 5 books order kelay ata te pan vachnar ahe. Like, avlay mala reading. College pan suru hotay yaar ata Monday pasun. Khara jau vatena yaar mala. Like syllabus baghitla mi, danger ahe yaar. Hope so karen mi nit sagla. Hmmm... bas, ata he bolna.</p>
+
+<p>Ata jara yede sarkha bolnar ahe mi ani tula ofc aikava lagnar ahe bcz youu don't have any other option.</p>
+
+<p>Uk, mi tula sarkha Mismatched baddal sangat aste bcz yaar kharach te special ahe. Like tytla song "Ishq Hai 🫠" te maza fav ahe ani forever rahnar. Like, asa ek divas jat nahi mi te gana aikat nahi.</p>
+
+<p>Ani I don't know if u know pan te gana tu snap takla hota mi tevha pasun aikyle ani te maza fav zhalay.</p>
+
+<p>Ani tula vatel evdha kay ahe tya song madhe, but mi jevha pan te song aikte mala tuzi athvan yete. Like, tyat ek line ahe, "Tumse mile toh kuch ghaunguni see hone lagi hain sardiyann..✨" Like tu bhetlay pasun mazi life change zhalay.</p>
+
+<p>Yaar, eka divas tuzyashivay na bolta nahi rahu shakat mi, he vegle Goshta ahe, ata
+Rahu sakte  bcz tula pan abhyasavar focus karaycha ahe ani mala pan. UK tyat ajun ek line ahe "Tu dikhe ya na dikhe, teri khushbuu khu ba khu...✨"
+Like, apla bolna hou de ya na hou de, aplyatla bond nahi badalnar and maza tuzyavaracha prem kadhi kami nahi honar.🫶🏻💗</p>
+
+<p>Br bass ata maza vede pan khup bolay yedya, sarkha mi manavar nako gheu, aikun sodun de.</p>
+
+<p>Karan mi yedich ahe. 😂
+Anii haaa ata please kashycha guilt nko varun gheuuu..</p>
+
+<p>Mala tula ase gift dyla avdta ani mi denar okayyyyy 😁✨</p>
+
+<p>Okayyy byeee! Love youu - bestfriend.</p>
+          </div>
+          <div class="closing">
+            Just a little something from me to you.<br>
+            Your bestfriend, Shreya ♡
+            <div><span class="end-heart">♡</span></div>
+          </div>
+        </div>
+      </article>
+      <p class="footer">MADE WITH A LITTLE EXTRA CARE ♡</p>
+    </div>
+  </section>
+</main>
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+  const openButton = document.getElementById('openButton');
+  const envelope = document.getElementById('envelope');
+  const openingScreen = document.getElementById('openingScreen');
+  const letterScreen = document.getElementById('letterScreen');
+
+  openButton.addEventListener('click', () => {
+    openButton.disabled = true;
+    envelope.classList.add('open');
+    openButton.textContent = 'Opening your letter…';
+    window.setTimeout(() => {
+      openingScreen.style.display = 'none';
+      letterScreen.classList.add('visible');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateReadingProgress();
+    }, 850);
+  });
+
+  const progressFill = document.getElementById('readingProgressFill');
+  const backToTop = document.getElementById('backToTop');
+
+  function updateReadingProgress() {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
+    progressFill.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    backToTop.classList.toggle('visible', window.scrollY > 320);
+  }
+
+  window.addEventListener('scroll', updateReadingProgress, { passive: true });
+  window.addEventListener('resize', updateReadingProgress);
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  updateReadingProgress();
+</script>
+</body>
+</html>
